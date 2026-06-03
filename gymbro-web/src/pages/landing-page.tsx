@@ -1,8 +1,7 @@
-﻿import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Link } from 'react-router-dom'
 import { Menu, X, MapPin, Phone, Mail, CheckCircle2, Clock3 } from 'lucide-react'
 import { enquiriesApi } from '../services/gym-api'
 import { toApiClientError } from '../services/http'
@@ -10,9 +9,6 @@ import { Button } from '../components/ui/button'
 import { Input } from '../components/ui/input'
 import fitParadiseLogo from '../assets/fit-paradise-logo.png'
 import landingBgImage from '../assets/landing-bg-image.png'
-import { fa } from 'zod/v4/locales'
-
-void Link
 
 const plans = [
   {
@@ -99,7 +95,6 @@ const navItems = [
 // Keep disabled until the WhatsApp enquiry handoff is ready to go live.
 const WHATSAPP_ENQUIRY_ENABLED = true
 const WHATSAPP_ENQUIRY_NUMBER = '919894835261'
-const DASHBOARD_ENQUIRY_ENABLED = false
 
 function buildWhatsAppEnquiryUrl(values: EnquiryFormValues): string {
   const message = [
