@@ -1,8 +1,23 @@
 import { useEffect, useMemo, useState } from 'react'
+import type { SVGProps } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Menu, X, MapPin, Phone, Mail, CheckCircle2, Clock3 } from 'lucide-react'
+import {
+  Menu,
+  X,
+  MapPin,
+  Phone,
+  Mail,
+  CheckCircle2,
+  Clock3,
+  Trophy,
+  BadgePercent,
+  Flame,
+  Users,
+  GraduationCap,
+  ArrowRight,
+} from 'lucide-react'
 import { enquiriesApi } from '../services/gym-api'
 import { toApiClientError } from '../services/http'
 import { Button } from '../components/ui/button'
@@ -34,15 +49,24 @@ const plans = [
 const offers = [
   {
     title: 'Summer Shred Offer',
+    kicker: '20% Off',
     description: 'Get 20% off on annual memberships till June 30.',
+    detail: 'Best for members ready to commit to a full transformation cycle.',
+    Icon: Flame,
   },
   {
     title: 'Buddy Referral',
+    kicker: 'Bring a Friend',
     description: 'Bring a friend and both receive one free personal training session.',
+    detail: 'Train with accountability and unlock an extra coaching session.',
+    Icon: Users,
   },
   {
     title: 'Student Flex Pass',
+    kicker: 'Student Deal',
     description: 'Special pricing for students with valid ID.',
+    detail: 'Flexible access for students balancing classes, training, and recovery.',
+    Icon: GraduationCap,
   },
 ]
 
@@ -67,6 +91,59 @@ const testimonials = [
   },
 ]
 
+const memberStoryPhotoUrls = getLocalImageUrls(
+  import.meta.glob<string>('../assets/member-stories/*.{png,jpg,jpeg,webp,avif}', {
+    eager: true,
+    import: 'default',
+    query: '?url',
+  }),
+)
+
+const trendingChampPhotoUrls = getLocalImageUrls(
+  import.meta.glob<string>('../assets/trending-champs/*.{png,jpg,jpeg,webp,avif}', {
+    eager: true,
+    import: 'default',
+    query: '?url',
+  }),
+)
+
+const memberStories = Array.from(
+  { length: Math.max(testimonials.length, memberStoryPhotoUrls.length) },
+  (_, index) => ({
+    name: testimonials[index]?.name ?? `Member ${index + 1}`,
+    text: testimonials[index]?.text ?? 'Progress captured on the Fit Paradise training floor.',
+    imageUrl: memberStoryPhotoUrls[index] ?? null,
+  }),
+)
+
+const champSpotlights = [
+  {
+    name: 'Weekend Champion',
+    title: 'Most Consistent',
+    highlight: 'Power pose spotlight',
+  },
+  {
+    name: 'Transformation Star',
+    title: 'Best Progress',
+    highlight: 'Classic strength pose',
+  },
+  {
+    name: 'Arena Favorite',
+    title: 'Crowd Energy',
+    highlight: 'Physique pose feature',
+  },
+]
+
+const trendingChamps = Array.from(
+  { length: Math.max(champSpotlights.length, trendingChampPhotoUrls.length) },
+  (_, index) => ({
+    name: champSpotlights[index]?.name ?? `Trending Champ ${index + 1}`,
+    title: champSpotlights[index]?.title ?? 'Gym Spotlight',
+    highlight: champSpotlights[index]?.highlight ?? 'Posing highlight from the Fit Paradise floor',
+    imageUrl: trendingChampPhotoUrls[index] ?? null,
+  }),
+)
+
 const enquirySchema = z.object({
   name: z.string().trim().min(1, 'Name is required.'),
   mobileNumber: z
@@ -86,15 +163,75 @@ type EnquiryFormValues = z.infer<typeof enquirySchema>
 
 const navItems = [
   { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Pricing', href: '#pricing' },
   { label: 'Offers', href: '#offers' },
+  { label: 'Champs', href: '#champs' },
+  { label: 'Stories', href: '#stories' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
+]
+
+const socialLinks = [
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/',
+    Icon: InstagramIcon,
+    accent: 'from-fuchsia-500/30 via-rose-500/20 to-amber-400/25 hover:border-fuchsia-300/50 hover:text-fuchsia-100',
+  },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/',
+    Icon: FacebookIcon,
+    accent: 'from-blue-500/30 via-sky-500/20 to-cyan-400/25 hover:border-blue-300/50 hover:text-blue-100',
+  },
+  {
+    label: 'Threads',
+    href: 'https://www.threads.net/',
+    Icon: ThreadsIcon,
+    accent: 'from-white/20 via-slate-300/15 to-brand-300/20 hover:border-white/40 hover:text-white',
+  },
 ]
 
 // Keep disabled until the WhatsApp enquiry handoff is ready to go live.
 const WHATSAPP_ENQUIRY_ENABLED = true
 const WHATSAPP_ENQUIRY_NUMBER = '919894835261'
+const CONTACT_PHONE_DISPLAY = '+91 98948 35261'
+const CONTACT_PHONE_TEL = '+919894835261'
+const CONTACT_EMAIL = 'contact@fitparadise.com'
+
+function InstagramIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" {...props}>
+      <rect width="16" height="16" x="4" y="4" rx="4.5" />
+      <circle cx="12" cy="12" r="3.4" />
+      <circle cx="17" cy="7" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+function FacebookIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" {...props}>
+      <path d="M13.7 20.5v-7.1h2.4l.4-2.8h-2.8V8.8c0-.8.2-1.3 1.4-1.3h1.6V5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v1.7H8v2.8h2.5v7.1h3.2Z" />
+    </svg>
+  )
+}
+
+function ThreadsIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.9" {...props}>
+      <path d="M16.6 10.5C16 6.8 13.6 5 10.9 5c-3.2 0-5.4 2.5-5.4 7s2.1 7 5.9 7c3.1 0 5.5-1.7 5.5-4.2 0-2.1-1.6-3.3-4.2-3.3h-1.4" />
+      <path d="M14.6 13.1c.4 1.6-.6 3-2.5 3-1.5 0-2.6-.8-2.6-2s1-2 2.8-2c3.4 0 6.2 1.2 6.2 4.5" />
+      <path d="M8.1 8.5c.9-1 2.1-1.5 3.5-1.5 2.8 0 5.5 1.8 6.8 5.2" />
+    </svg>
+  )
+}
+
+function getLocalImageUrls(modules: Record<string, string>): string[] {
+  return Object.entries(modules)
+    .sort(([firstPath], [secondPath]) => firstPath.localeCompare(secondPath))
+    .map(([, url]) => url)
+}
 
 function buildWhatsAppEnquiryUrl(values: EnquiryFormValues): string {
   const message = [
@@ -171,16 +308,16 @@ try {
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-300/80 to-transparent" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,197,94,0.16),transparent_34%),radial-gradient(circle_at_top_right,rgba(255,255,255,0.08),transparent_22%)]" />
 
-        <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 lg:px-8">
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 lg:px-8">
           <a href="#home" className="flex shrink-0 items-center gap-3">
             <div className="rounded-[1.75rem] border border-white/10 bg-white/5 px-2 py-1 shadow-[0_0_24px_rgba(34,197,94,0.14)]">
               <img
                 src={fitParadiseLogo}
                 alt="Fit Paradise"
-                className="h-14 w-auto object-contain sm:h-16 lg:h-[4.5rem]"
+                className="h-14 w-auto object-contain sm:h-16 xl:h-[4.5rem]"
               />
             </div>
-            <div className="hidden min-w-0 lg:block">
+            <div className="hidden min-w-0 2xl:block">
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.36em] text-brand-200/90">
                 Elite Training Club
               </p>
@@ -190,13 +327,13 @@ try {
             </div>
           </a>
 
-          <nav className="hidden flex-1 items-center justify-center lg:flex">
-            <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+          <nav className="hidden flex-1 items-center justify-center xl:flex">
+            <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
               {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="rounded-full px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-brand-400/15 hover:text-brand-200"
+                  className="rounded-full px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-brand-400/15 hover:text-brand-200"
                 >
                   {item.label}
                 </a>
@@ -207,10 +344,12 @@ try {
             </div>
           </nav>
 
-          <div className="flex items-center gap-2 lg:shrink-0">
-            <div className="hidden rounded-full border border-brand-300/20 bg-brand-400/10 px-4 py-2 text-right lg:block">
-              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-brand-200">Open Daily</p>
-              <p className="mt-1 text-sm font-semibold text-white">5 AM to 11 PM</p>
+          <div className="flex items-center gap-2 xl:shrink-0">
+            <div className="hidden rounded-full border border-brand-300/20 bg-brand-400/10 px-3 py-2 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:block 2xl:px-4">
+              <div className="min-w-0">
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-brand-200">Open Time</p>
+                <p className="whitespace-nowrap text-sm font-semibold text-white">5 AM to 11 PM</p>
+              </div>
             </div>
             {/* <Link to="/login">
               <Button className="hidden rounded-full bg-accent-600 px-5 py-2 text-sm font-bold text-white hover:bg-accent-500 sm:inline-flex">
@@ -219,7 +358,7 @@ try {
             </Link> */}
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-slate-100 shadow-[0_10px_24px_rgba(2,6,23,0.28)] transition hover:border-brand-300/40 hover:bg-brand-400/10 lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-slate-100 shadow-[0_10px_24px_rgba(2,6,23,0.28)] transition hover:border-brand-300/40 hover:bg-brand-400/10 xl:hidden"
               aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'}
               onClick={() => setMobileNavOpen((open) => !open)}
             >
@@ -229,9 +368,12 @@ try {
         </div>
 
         {mobileNavOpen ? (
-          <div className="relative border-t border-white/10 bg-slate-900/95 lg:hidden">
+          <div className="relative border-t border-white/10 bg-slate-900/95 xl:hidden">
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(34,197,94,0.08),transparent_45%)]" />
-            <div className="relative mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4">
+            <div className="relative mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4">
+              <div className="rounded-2xl border border-brand-300/20 bg-brand-400/10 px-4 py-3 text-sm font-medium text-brand-50">
+                <span className="font-semibold text-brand-100">Open daily:</span> 5 AM to 11 PM
+              </div>
               {navItems.map((item) => (
                 <a
                   key={item.href}
@@ -288,6 +430,225 @@ try {
           </div>
         </section>
 
+        <section id="offers" className="relative overflow-hidden bg-slate-900/70 py-16">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,197,94,0.16),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(245,158,11,0.16),transparent_24%)]" />
+          <div className="relative mx-auto max-w-6xl px-4 lg:px-8">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <p className="inline-flex items-center gap-2 rounded-full border border-amber-300/25 bg-amber-300/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-amber-100">
+                  <BadgePercent size={16} />
+                  Limited-Time Offers
+                </p>
+                <h2 className="mt-4 max-w-3xl font-display text-3xl font-semibold sm:text-4xl">
+                  Join now and lock in more value from day one.
+                </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
+                  Clear deals, fast enquiry, and practical benefits that make the first step easier.
+                </p>
+              </div>
+              <a href="#contact" className="inline-flex">
+                <Button className="rounded-full bg-brand-500 px-6 py-3 text-white hover:bg-brand-400">
+                  Claim an Offer
+                  <ArrowRight size={18} />
+                </Button>
+              </a>
+            </div>
+
+            <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]">
+              <article className="group relative overflow-hidden rounded-2xl border border-brand-300/30 bg-gradient-to-br from-brand-500/24 via-slate-950 to-slate-950 p-6 shadow-[0_24px_70px_rgba(2,6,23,0.4)] sm:p-8">
+                <div className="absolute right-0 top-0 h-32 w-32 translate-x-10 -translate-y-10 rounded-full bg-amber-300/20 blur-2xl" />
+                <div className="relative">
+                  <p className="inline-flex items-center gap-2 rounded-full border border-brand-200/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-100">
+                    <Flame size={15} />
+                    Featured Deal
+                  </p>
+                  <div className="mt-8 grid gap-6 md:grid-cols-[auto_minmax(0,1fr)] md:items-end">
+                    <div>
+                      <p className="font-display text-6xl font-bold leading-none text-white sm:text-7xl">20%</p>
+                      <p className="mt-2 text-lg font-semibold uppercase tracking-[0.22em] text-amber-100">Off Annual</p>
+                    </div>
+                    <div>
+                      <h3 className="font-display text-2xl font-semibold text-white sm:text-3xl">{offers[0].title}</h3>
+                      <p className="mt-3 text-sm leading-6 text-slate-200">{offers[0].description}</p>
+                      <p className="mt-2 text-sm leading-6 text-slate-300">{offers[0].detail}</p>
+                    </div>
+                  </div>
+
+                  <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                    {['Annual savings', 'Priority bookings', 'Goal tracking'].map((item) => (
+                      <div key={item} className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                        <CheckCircle2 size={18} className="text-brand-200" />
+                        <p className="mt-3 text-sm font-semibold text-white">{item}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <a href="#contact" className="mt-7 inline-flex">
+                    <Button variant="secondary" className="rounded-full border-brand-200/30 bg-white/10 px-6 py-3 text-white hover:bg-white/20">
+                      Reserve My Offer
+                      <ArrowRight size={18} />
+                    </Button>
+                  </a>
+                </div>
+              </article>
+
+              <div className="grid gap-4">
+                {offers.slice(1).map((offer) => {
+                  const Icon = offer.Icon
+
+                  return (
+                    <article
+                      key={offer.title}
+                      className="group rounded-2xl border border-white/10 bg-white/[0.05] p-5 shadow-[0_18px_46px_rgba(2,6,23,0.24)] transition duration-300 hover:-translate-y-1 hover:border-brand-300/30 hover:bg-brand-400/10"
+                    >
+                      <div className="flex items-start gap-4">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-brand-300/20 bg-brand-400/10 text-brand-100">
+                          <Icon size={21} />
+                        </div>
+                        <div>
+                          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-200">{offer.kicker}</p>
+                          <h3 className="mt-2 font-display text-xl font-semibold text-white">{offer.title}</h3>
+                          <p className="mt-2 text-sm leading-6 text-slate-300">{offer.description}</p>
+                          <p className="mt-2 text-sm leading-6 text-slate-400">{offer.detail}</p>
+                        </div>
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="champs" className="relative overflow-hidden bg-slate-950 py-16">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,197,94,0.14),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(245,158,11,0.12),transparent_24%)]" />
+          <div className="relative mx-auto max-w-6xl px-4 lg:px-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-brand-300">
+                  <Trophy size={16} />
+                  Trending Champs
+                </p>
+                <h2 className="mt-2 font-display text-3xl font-semibold">Posing Highlights</h2>
+              </div>
+              <p className="max-w-md text-sm leading-6 text-slate-300">
+                A weekly spotlight for members bringing confidence, form, and stage energy into the gym.
+              </p>
+            </div>
+
+            <div className="mt-8 grid gap-5 md:grid-cols-3">
+              {trendingChamps.map((champ, index) => (
+                <article
+                  key={champ.name}
+                  className="group relative min-h-[25rem] overflow-hidden rounded-2xl border border-white/10 bg-slate-950 shadow-[0_24px_60px_rgba(2,6,23,0.32)]"
+                >
+                  {champ.imageUrl ? (
+                    <img
+                      src={champ.imageUrl}
+                      alt={`${champ.name} posing at Fit Paradise`}
+                      className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 bg-gradient-to-br from-brand-900 via-slate-900 to-slate-950">
+                      <div className="absolute inset-6 rounded-full border border-brand-300/20 bg-brand-300/5" />
+                      <div className="absolute bottom-20 left-1/2 h-36 w-24 -translate-x-1/2 rounded-t-full border border-brand-300/25 bg-brand-400/10" />
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/38 to-transparent" />
+                  <div className="relative flex h-full min-h-[25rem] flex-col justify-between p-5">
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-brand-100 backdrop-blur-sm">
+                      <span className="font-display text-sm font-bold">0{index + 1}</span>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-200">{champ.title}</p>
+                      <h3 className="mt-2 font-display text-2xl font-semibold text-white">{champ.name}</h3>
+                      <p className="mt-2 text-sm text-slate-300">{champ.highlight}</p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="stories" className="mx-auto max-w-6xl px-4 py-16 lg:px-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-300">Member Wall</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold">Member Stories</h2>
+            </div>
+            <p className="max-w-md text-sm leading-6 text-slate-300">
+              Real progress from members training on the Fit Paradise floor.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {memberStories.map((item) => (
+              <article key={item.name} className="card group overflow-hidden bg-slate-900/70">
+                <div className="relative aspect-[4/5] overflow-hidden bg-gradient-to-br from-brand-900/70 via-slate-900 to-slate-950">
+                  {item.imageUrl ? (
+                    <img
+                      src={item.imageUrl}
+                      alt={`${item.name} member story`}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center">
+                      <div className="flex h-20 w-20 items-center justify-center rounded-full border border-brand-300/25 bg-brand-400/10 font-display text-2xl font-semibold text-brand-100">
+                        {item.name
+                          .split(' ')
+                          .map((part) => part[0])
+                          .join('')}
+                      </div>
+                    </div>
+                  )}
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/90 to-transparent" />
+                </div>
+                <div className="p-5">
+                  <p className="text-sm leading-6 text-slate-300">"{item.text}"</p>
+                  <p className="mt-4 text-sm font-semibold text-brand-200">{item.name}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="pricing" className="bg-slate-900/70 py-16">
+          <div className="mx-auto max-w-6xl px-4 lg:px-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-300">Pick Your Plan</p>
+                <h2 className="mt-2 font-display text-3xl font-semibold">Membership Pricing</h2>
+              </div>
+              <p className="max-w-md text-sm leading-6 text-slate-300">
+                Choose the plan that matches your training timeline.
+              </p>
+            </div>
+            <div className="mt-8 grid gap-4 lg:grid-cols-3">
+              {plans.map((plan) => (
+                <article key={plan.id} className="card flex h-full flex-col bg-slate-950/70 p-6">
+                  <h3 className="font-display text-2xl font-semibold">{plan.title}</h3>
+                  <p className="mt-2 text-3xl font-bold text-brand-300">{plan.price}</p>
+                  <ul className="mt-5 space-y-2 text-sm text-slate-300">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2">
+                        <CheckCircle2 className="mt-0.5 text-brand-300" size={16} />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a href="#contact" className="mt-6">
+                    <Button variant="secondary" className="w-full rounded-full border-white/20 bg-white/10 text-white hover:bg-white/20">
+                      Enquire
+                    </Button>
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="about" className="mx-auto max-w-6xl px-4 py-16 lg:px-8">
           <h2 className="font-display text-3xl font-semibold">About The Gym</h2>
           <p className="mt-3 max-w-3xl text-slate-300">
@@ -314,74 +675,30 @@ try {
           </div>
         </section>
 
-        <section id="pricing" className="bg-slate-900/70 py-16">
-          <div className="mx-auto max-w-6xl px-4 lg:px-8">
-            <h2 className="font-display text-3xl font-semibold">Membership Pricing</h2>
-            <div className="mt-8 grid gap-4 lg:grid-cols-3">
-              {plans.map((plan) => (
-                <article key={plan.id} className="card flex h-full flex-col bg-slate-950/70 p-6">
-                  <h3 className="font-display text-2xl font-semibold">{plan.title}</h3>
-                  <p className="mt-2 text-3xl font-bold text-brand-300">{plan.price}</p>
-                  <ul className="mt-5 space-y-2 text-sm text-slate-300">
-                    {plan.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2">
-                        <CheckCircle2 className="mt-0.5 text-brand-300" size={16} />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {/* <div className="mt-6">
-                    <Link to="/register">
-                      <Button className="w-full">Join</Button>
-                    </Link>
-                  </div> */}
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="offers" className="mx-auto max-w-6xl px-4 py-16 lg:px-8">
-          <h2 className="font-display text-3xl font-semibold">Current Offers</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {offers.map((offer) => (
-              <article key={offer.title} className="card bg-gradient-to-br from-brand-900/70 to-brand-700/50 p-5">
-                <h3 className="font-semibold">{offer.title}</h3>
-                <p className="mt-2 text-sm text-brand-50">{offer.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="bg-slate-900/70 py-16">
-          <div className="mx-auto max-w-6xl px-4 lg:px-8">
-            <h2 className="font-display text-3xl font-semibold">Motivational Focus</h2>
-            <p className="mt-5 rounded-2xl border border-brand-300/25 bg-brand-500/10 p-6 text-xl font-medium text-brand-100 transition duration-500">
-              "{activeQuote}"
-            </p>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-6xl px-4 py-16 lg:px-8">
-          <h2 className="font-display text-3xl font-semibold">Member Stories</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {testimonials.map((item) => (
-              <article key={item.name} className="card bg-slate-900/70 p-5">
-                <p className="text-sm text-slate-300">"{item.text}"</p>
-                <p className="mt-4 text-sm font-semibold text-brand-200">{item.name}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section id="contact" className="bg-slate-900/70 py-16">
           <div className="mx-auto grid max-w-6xl gap-8 px-4 lg:grid-cols-2 lg:px-8">
             <div>
               <h2 className="font-display text-3xl font-semibold">Location & Contact</h2>
               <div className="mt-6 space-y-3 text-slate-300">
                 <p className="flex items-start gap-2"><MapPin size={18} className="mt-1 text-brand-300" /> KRS building, opposite to Banneri Amman hospital, Sirumugai, Tamil Nadu 641302</p>
-                <p className="flex items-center gap-2"><Phone size={18} className="text-brand-300" /> +91 98948 35261</p>
-                <p className="flex items-center gap-2"><Mail size={18} className="text-brand-300" /> contact@gymbro.fit</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={`tel:${CONTACT_PHONE_TEL}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-200 transition hover:border-brand-300/30 hover:bg-brand-400/10 hover:text-brand-100"
+                  >
+                    <Phone size={18} className="text-brand-300" />
+                    <span>{CONTACT_PHONE_DISPLAY}</span>
+                  </a>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-200 transition hover:border-brand-300/30 hover:bg-brand-400/10 hover:text-brand-100"
+                  >
+                    <Mail size={18} className="text-brand-300" />
+                    <span>{CONTACT_EMAIL}</span>
+                  </a>
+                </div>
               </div>
               <div className="mt-5 overflow-hidden rounded-2xl border border-white/10">
                 <iframe
@@ -435,6 +752,13 @@ try {
             </div>
           </div>
         </section>
+
+        <section className="mx-auto max-w-6xl px-4 py-12 lg:px-8">
+          <div className="rounded-2xl border border-brand-300/20 bg-brand-500/10 p-5 text-center sm:p-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-200">Motivational Focus</p>
+            <p className="mt-3 text-lg font-medium leading-8 text-brand-50 sm:text-xl">"{activeQuote}"</p>
+          </div>
+        </section>
       </main>
 
       <footer className="relative overflow-hidden border-t border-white/10 bg-slate-950">
@@ -471,6 +795,26 @@ try {
                     Open 7 Days
                   </div>
                 </div>
+                <div className="mt-7">
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-200">Follow Us</h3>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    {socialLinks.map(({ label, href, Icon, accent }) => (
+                      <a
+                        key={label}
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer"
+                        title={label}
+                        aria-label={`Open Fit Paradise on ${label}`}
+                        className={`group relative inline-flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${accent} text-slate-100 shadow-[0_14px_30px_rgba(2,6,23,0.28)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(34,197,94,0.18)]`}
+                      >
+                        <span className="absolute inset-0 bg-white/0 transition group-hover:bg-white/10" />
+                        <Icon className="relative h-5 w-5 transition duration-300 group-hover:scale-110" />
+                        <span className="sr-only">{label}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
               </div>
 
               <div>
@@ -499,16 +843,26 @@ try {
                     </p>
                   </div>
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <p className="flex items-center gap-3 text-sm text-slate-200">
-                      <Phone size={18} className="shrink-0 text-brand-300" />
-                      <span>+91 98948 35261</span>
-                    </p>
+                    <div className="flex items-center gap-3 text-sm text-slate-200">
+                      <a
+                        href={`tel:${CONTACT_PHONE_TEL}`}
+                        className="flex min-w-0 flex-1 items-center gap-3 transition hover:text-brand-100"
+                      >
+                        <Phone size={18} className="shrink-0 text-brand-300" />
+                        <span>{CONTACT_PHONE_DISPLAY}</span>
+                      </a>
+                    </div>
                   </div>
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <p className="flex items-center gap-3 text-sm text-slate-200">
-                      <Mail size={18} className="shrink-0 text-brand-300" />
-                      <span>contact@fitparadise.com</span>
-                    </p>
+                    <div className="flex items-center gap-3 text-sm text-slate-200">
+                      <a
+                        href={`mailto:${CONTACT_EMAIL}`}
+                        className="flex min-w-0 flex-1 items-center gap-3 transition hover:text-brand-100"
+                      >
+                        <Mail size={18} className="shrink-0 text-brand-300" />
+                        <span className="truncate">{CONTACT_EMAIL}</span>
+                      </a>
+                    </div>
                   </div>
                   <div className="rounded-2xl border border-brand-300/20 bg-brand-400/10 p-4">
                     <p className="flex items-center gap-3 text-sm font-medium text-brand-50">
