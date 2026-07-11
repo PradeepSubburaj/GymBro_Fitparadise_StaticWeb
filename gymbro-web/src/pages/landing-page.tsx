@@ -224,16 +224,6 @@ function WhatsAppIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-function ThreadsIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.9" {...props}>
-      <path d="M16.6 10.5C16 6.8 13.6 5 10.9 5c-3.2 0-5.4 2.5-5.4 7s2.1 7 5.9 7c3.1 0 5.5-1.7 5.5-4.2 0-2.1-1.6-3.3-4.2-3.3h-1.4" />
-      <path d="M14.6 13.1c.4 1.6-.6 3-2.5 3-1.5 0-2.6-.8-2.6-2s1-2 2.8-2c3.4 0 6.2 1.2 6.2 4.5" />
-      <path d="M8.1 8.5c.9-1 2.1-1.5 3.5-1.5 2.8 0 5.5 1.8 6.8 5.2" />
-    </svg>
-  )
-}
-
 function getLocalImageUrls(modules: Record<string, string>): string[] {
   return Object.entries(modules)
     .sort(([firstPath], [secondPath]) => firstPath.localeCompare(secondPath))
