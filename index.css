@@ -48,5 +48,9 @@ body {
 }
 
 .btn-secondary {
-  @apply btn border border-border bg-white text-slate-700 hover:bg-brand-50 dark:bg-slate-900 dark:text-slate-200;
+  @apply btn border border-border bg-white text-slate-700 dark:bg-slate-900 dark:text-slate-200;
+}
+.btn-secondary:hover {
+  /* Override hover background with custom RGB */
+  background-color: rgb(2, 255, 0)!important;
 }
