@@ -48,10 +48,10 @@ const plans = [
 
 const offers = [
   {
-    title: 'Summer Shred Offer',
+    title: 'Your Fitness Journey, Rewarded',
     kicker: '20% Off',
-    description: 'Get 20% off on annual memberships till June 30.',
-    detail: 'Best for members ready to commit to a full transformation cycle.',
+    description: 'Save 20% on annual memberships and take the next step toward a stronger, healthier you.',
+    detail: 'Designed for those ready to stay consistent and maximize their progress year-round.',
     Icon: Flame,
   },
   {
@@ -171,33 +171,39 @@ const navItems = [
   { label: 'Contact', href: '#contact' },
 ]
 
-const socialLinks = [
-  {
-    label: 'Instagram',
-    href: 'https://www.instagram.com/',
-    Icon: InstagramIcon,
-    accent: 'from-fuchsia-500/30 via-rose-500/20 to-amber-400/25 hover:border-fuchsia-300/50 hover:text-fuchsia-100',
-  },
-  {
-    label: 'Facebook',
-    href: 'https://www.facebook.com/',
-    Icon: FacebookIcon,
-    accent: 'from-blue-500/30 via-sky-500/20 to-cyan-400/25 hover:border-blue-300/50 hover:text-blue-100',
-  },
-  {
-    label: 'Threads',
-    href: 'https://www.threads.net/',
-    Icon: ThreadsIcon,
-    accent: 'from-white/20 via-slate-300/15 to-brand-300/20 hover:border-white/40 hover:text-white',
-  },
-]
-
 // Keep disabled until the WhatsApp enquiry handoff is ready to go live.
 const WHATSAPP_ENQUIRY_ENABLED = true
 const WHATSAPP_ENQUIRY_NUMBER = '919894835261'
 const CONTACT_PHONE_DISPLAY = '+91 98948 35261'
 const CONTACT_PHONE_TEL = '+919894835261'
 const CONTACT_EMAIL = 'contact@fitparadise.com'
+
+const socialLinks = [
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/fit._paradise?igsh=MWF2NWt6bWZjb3A5OA==',
+    Icon: InstagramIcon,
+    accent: 'from-fuchsia-500/30 via-rose-500/20 to-amber-400/25 hover:border-fuchsia-300/50 hover:text-fuchsia-100',
+  },
+  // {
+  //   label: 'Facebook',
+  //   href: 'https://www.facebook.com/',
+  //   Icon: FacebookIcon,
+  //   accent: 'from-blue-500/30 via-sky-500/20 to-cyan-400/25 hover:border-blue-300/50 hover:text-blue-100',
+  // },
+  // {
+  //   label: 'Threads',
+  //   href: 'https://www.threads.net/',
+  //   Icon: ThreadsIcon,
+  //   accent: 'from-white/20 via-slate-300/15 to-brand-300/20 hover:border-white/40 hover:text-white',
+  // },
+  {
+    label: 'WhatsApp',
+    href: `https://wa.me/${WHATSAPP_ENQUIRY_NUMBER}`,
+    Icon: WhatsAppIcon,
+    accent: 'from-green-500/30 via-emerald-400/20 to-lime-300/20 hover:border-green-300/50 hover:text-green-100',
+  },
+]
 
 function InstagramIcon(props: SVGProps<SVGSVGElement>) {
   return (
@@ -209,10 +215,11 @@ function InstagramIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-function FacebookIcon(props: SVGProps<SVGSVGElement>) {
+function WhatsAppIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" {...props}>
-      <path d="M13.7 20.5v-7.1h2.4l.4-2.8h-2.8V8.8c0-.8.2-1.3 1.4-1.3h1.6V5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v1.7H8v2.8h2.5v7.1h3.2Z" />
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" {...props}>
+      <path d="M20 12a8 8 0 1 1-14.7 4.2L4 20l3.9-1.2A8 8 0 1 1 20 12Z" />
+      <path d="M9.5 9.5c.2-.4.5-.5.8-.5h.3c.1 0 .3.1.4.4l.6 1.5c.1.2 0 .4-.1.5l-.4.5c.5 1 1.3 1.8 2.3 2.3l.5-.4c.1-.1.3-.2.5-.1l1.5.6c.3.1.4.3.4.4v.3c0 .3-.1.6-.5.8-.4.2-.9.3-1.4.2-2.7-.7-4.9-2.9-5.6-5.6-.1-.5 0-1 .2-1.4Z" />
     </svg>
   )
 }
